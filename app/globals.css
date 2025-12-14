@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  /* Default Theme (Graphite) - Light Mode Colors */
+  --background: 40 30% 97%;
+  --foreground: 0 0% 15%;
+  --primary: 0 100% 36%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 30%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 40 15% 92%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 40 40% 94%;
+  --card: 0 0% 100%;
+  --border: 40 20% 85%;
+  --scarlet: 0 100% 36%;
+  --scarlet-dark: 0 100% 28%;
+  --cream: 40 40% 96%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-card: hsl(var(--card));
+  --color-border: hsl(var(--border));
+  --color-scarlet: hsl(var(--scarlet));
+  --color-scarlet-dark: hsl(var(--scarlet-dark));
+  --color-cream: hsl(var(--cream));
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Dark mode will be implemented later */
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
