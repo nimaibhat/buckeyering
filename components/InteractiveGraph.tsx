@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as d3 from "d3";
 import { Student, GraphNode, GraphLink } from "@/lib/types";
+import { ensureStudentIds, StudentWithId } from "@/lib/utils";
 
 interface InteractiveGraphProps {
   students: Student[];
@@ -14,6 +15,9 @@ export default function InteractiveGraph({ students }: InteractiveGraphProps) {
 
   useEffect(() => {
     if (!svgRef.current || !containerRef.current || students.length === 0) return;
+    
+    // Ensure all students have IDs
+    const studentsWithIds = ensureStudentIds(students);
 
     const width = containerRef.current.clientWidth;
     const height = containerRef.current.clientHeight;
@@ -43,8 +47,8 @@ export default function InteractiveGraph({ students }: InteractiveGraphProps) {
         fy: centerY, // Fixed position
       },
       // Student nodes arranged in a circle
-      ...students.map((student, i) => {
-        const angle = (i / students.length) * 2 * Math.PI - Math.PI / 2;
+      ...studentsWithIds.map((student, i) => {
+        const angle = (i / studentsWithIds.length) * 2 * Math.PI - Math.PI / 2;
         return {
           ...student,
           x: centerX + radius * Math.cos(angle),
@@ -57,7 +61,7 @@ export default function InteractiveGraph({ students }: InteractiveGraphProps) {
     const links: GraphLink[] = [];
     
     // Connect each student to center
-    students.forEach((student) => {
+    studentsWithIds.forEach((student) => {
       links.push({
         source: "center",
         target: student.id,
@@ -65,11 +69,11 @@ export default function InteractiveGraph({ students }: InteractiveGraphProps) {
     });
 
     // Connect adjacent students (ring structure)
-    students.forEach((student, i) => {
-      const nextIndex = (i + 1) % students.length;
+    studentsWithIds.forEach((student, i) => {
+      const nextIndex = (i + 1) % studentsWithIds.length;
       links.push({
         source: student.id,
-        target: students[nextIndex].id,
+        target: studentsWithIds[nextIndex].id,
       });
     });
 
@@ -124,15 +128,17 @@ export default function InteractiveGraph({ students }: InteractiveGraphProps) {
             // Increase link strength for connected nodes (string effect)
             const connectedNodeIds = new Set<string>();
             links.forEach((l) => {
-              const sourceId = typeof l.source === "string" ? l.source : l.source.id;
-              const targetId = typeof l.target === "string" ? l.target : l.target.id;
-              if (sourceId === d.id) connectedNodeIds.add(targetId);
-              if (targetId === d.id) connectedNodeIds.add(sourceId);
+              const sourceId = typeof l.source === "string" ? l.source : (l.source as GraphNode).id;
+              const targetId = typeof l.target === "string" ? l.target : (l.target as GraphNode).id;
+              if (sourceId && targetId && d.id) {
+                if (sourceId === d.id) connectedNodeIds.add(targetId);
+                if (targetId === d.id) connectedNodeIds.add(sourceId);
+              }
             });
             
             // Temporarily fix connected nodes to follow
             nodes.forEach((n) => {
-              if (connectedNodeIds.has(n.id) && n.id !== "center") {
+              if (n.id && connectedNodeIds.has(n.id) && n.id !== "center") {
                 n.fx = n.x;
                 n.fy = n.y;
               }
@@ -145,15 +151,17 @@ export default function InteractiveGraph({ students }: InteractiveGraphProps) {
             // Update connected nodes to follow (string effect)
             const connectedNodeIds = new Set<string>();
             links.forEach((l) => {
-              const sourceId = typeof l.source === "string" ? l.source : l.source.id;
-              const targetId = typeof l.target === "string" ? l.target : l.target.id;
-              if (sourceId === d.id) connectedNodeIds.add(targetId);
-              if (targetId === d.id) connectedNodeIds.add(sourceId);
+              const sourceId = typeof l.source === "string" ? l.source : (l.source as GraphNode).id;
+              const targetId = typeof l.target === "string" ? l.target : (l.target as GraphNode).id;
+              if (sourceId && targetId && d.id) {
+                if (sourceId === d.id) connectedNodeIds.add(targetId);
+                if (targetId === d.id) connectedNodeIds.add(sourceId);
+              }
             });
             
             // Calculate offset and move connected nodes
             nodes.forEach((n) => {
-              if (connectedNodeIds.has(n.id) && n.id !== "center") {
+              if (n.id && connectedNodeIds.has(n.id) && n.id !== "center") {
                 const dx = (d.fx! - d.x!) * 0.3;
                 const dy = (d.fy! - d.y!) * 0.3;
                 n.fx = (n.fx || n.x || 0) + dx;
@@ -166,7 +174,7 @@ export default function InteractiveGraph({ students }: InteractiveGraphProps) {
             
             // Release fixed positions for connected nodes (except center)
             nodes.forEach((n) => {
-              if (n.id !== "center" && n.id !== d.id) {
+              if (n.id && n.id !== "center" && n.id !== d.id) {
                 n.fx = null;
                 n.fy = null;
               }
@@ -239,25 +247,25 @@ export default function InteractiveGraph({ students }: InteractiveGraphProps) {
         .attr("x1", (d: any) => {
           const source = typeof d.source === "string" 
             ? nodes.find(n => n.id === d.source)
-            : d.source;
+            : (d.source as GraphNode);
           return source?.x || 0;
         })
         .attr("y1", (d: any) => {
           const source = typeof d.source === "string" 
             ? nodes.find(n => n.id === d.source)
-            : d.source;
+            : (d.source as GraphNode);
           return source?.y || 0;
         })
         .attr("x2", (d: any) => {
           const target = typeof d.target === "string" 
             ? nodes.find(n => n.id === d.target)
-            : d.target;
+            : (d.target as GraphNode);
           return target?.x || 0;
         })
         .attr("y2", (d: any) => {
           const target = typeof d.target === "string" 
             ? nodes.find(n => n.id === d.target)
-            : d.target;
+            : (d.target as GraphNode);
           return target?.y || 0;
         });
 
@@ -287,6 +295,9 @@ export default function InteractiveGraph({ students }: InteractiveGraphProps) {
       simulation.stop();
     };
   }, [students]);
+  
+  // Ensure students have IDs for the count display
+  const studentsWithIds = ensureStudentIds(students);
 
   return (
     <div ref={containerRef} className="w-full h-screen relative">
@@ -296,7 +307,7 @@ export default function InteractiveGraph({ students }: InteractiveGraphProps) {
         style={{ background: "radial-gradient(circle, hsla(0, 100%, 36%, 0.02) 0%, transparent 70%)" }}
       />
       <div className="absolute top-4 right-4 bg-secondary text-secondary-foreground px-3 py-1 rounded text-sm">
-        Sites: {students.length}
+        Sites: {studentsWithIds.length}
       </div>
     </div>
   );

@@ -23,17 +23,17 @@ export default function StudentList({ students }: StudentListProps) {
   }, [students, searchQuery]);
 
   return (
-    <div className="space-y-4 min-w-0 max-w-full">
+    <div className="space-y-4 min-w-0 w-full">
       <input
         type="text"
         placeholder="Search by name, year or url..."
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className="w-full max-w-full px-4 py-2 border border-scarlet rounded focus:outline-none focus:ring-2 focus:ring-scarlet focus:ring-offset-1 box-border"
+        className="w-full px-4 py-2 border border-scarlet rounded focus:outline-none focus:ring-2 focus:ring-scarlet focus:ring-offset-1 box-border"
       />
       
-      <div className="overflow-x-auto max-w-full">
-        <table className="w-full min-w-0 table-fixed">
+      <div className="overflow-x-auto w-full">
+        <table className="w-full table-fixed">
           <thead>
             <tr className="border-b-2 border-scarlet">
               <th className="text-left py-2 px-2 text-sm font-bold uppercase text-scarlet w-1/3">

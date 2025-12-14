@@ -1,5 +1,5 @@
 export interface Student {
-  id: string;
+  id?: string; // Optional - will be auto-generated if not provided
   name: string;
   year: number;
   url: string;

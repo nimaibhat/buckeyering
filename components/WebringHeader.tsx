@@ -15,19 +15,27 @@ export default function WebringHeader() {
             </div>
           </div>
         </div>
-        <div className="flex gap-4 text-sm text-muted-foreground flex-shrink-0">
-          <a href="#" className="underline hover:no-underline whitespace-nowrap">
-            what's a webring?
+        <div className="flex gap-4 text-sm text-muted-foreground flex-shrink-0 pr-2">
+          <a
+            href="#"
+            className="underline hover:no-underline whitespace-nowrap flex items-center gap-1.5 group pr-1"
+          >
+            <span>what's a webring?</span>
+            <span className="transition-transform duration-300 group-hover:translate-x-1 inline-block">↵</span>
           </a>
-          <a href="#contributing" className="underline hover:no-underline whitespace-nowrap">
-            how can i join?
+          <a
+            href="#contributing"
+            className="underline hover:no-underline whitespace-nowrap flex items-center gap-1.5 group pr-1"
+          >
+            <span>how can i join?</span>
+            <span className="transition-transform duration-300 group-hover:translate-x-1 inline-block">↵</span>
           </a>
         </div>
       </div>
       
       <div className="space-y-3 text-sm text-foreground/80 leading-relaxed break-words max-w-full overflow-wrap-anywhere">
         <p className="break-words">
-          Welcome to the official webring of students studying Computer Science at{" "}
+          Welcome to the webring of students studying Computer Science at{" "}
           <a 
             href="https://www.osu.edu" 
             className="text-scarlet underline hover:no-underline break-words"
@@ -36,15 +44,15 @@ export default function WebringHeader() {
           >
             The Ohio State University
           </a>{" "}
-          in Columbus, Ohio. This is an ongoing project to document and connect one of the most talented student bodies in the Big Ten, making them more visible to the world.
+          in Columbus, Ohio. This is a project to show off one of the coolest group of students in the Big Ten, making them more visible to the world.
         </p>
         <p className="break-words">
-          If you're one of us, we welcome you with open arms (or in this case,{" "}
+          If you want to join, just open a PR ({""}
           <a 
             href="#contributing" 
             className="text-scarlet underline hover:no-underline break-words"
           >
-            open PRs
+            click me
           </a>
           ). Go Bucks!
         </p>

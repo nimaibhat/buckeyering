@@ -3,13 +3,17 @@ import WebringHeader from "@/components/WebringHeader";
 import StudentList from "@/components/StudentList";
 import InteractiveGraph from "@/components/InteractiveGraph";
 import ThemeBar from "@/components/ThemeBar";
+import Loader from "@/components/Loader";
 import { Student } from "@/lib/types";
+import { ensureStudentIds } from "@/lib/utils";
 
 export default function Home() {
-  const students = studentsData as Student[];
+  const students = ensureStudentIds(studentsData as Student[]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <Loader />
+      <div className="min-h-screen bg-background">
       <div className="w-full max-w-[100vw] px-4 py-8 lg:px-6 bg-background">
         <div className="grid grid-cols-1 lg:grid-cols-[40%_auto_1fr] gap-6 lg:gap-8">
           {/* Left Column: Interactive Graph */}
@@ -30,5 +34,6 @@ export default function Home() {
         </div>
       </div>
     </div>
+    </>
   );
 }
